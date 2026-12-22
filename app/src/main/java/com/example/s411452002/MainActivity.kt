@@ -47,12 +47,17 @@ fun ExamScreen(modifier: Modifier = Modifier) {
             Text(prompt)
             Spacer(Modifier.height(12.dp))
             Column(Modifier.weight(1f)
+                .verticalScroll(rememberScrollState())
             ) {
                 for (animal in animals) {
                     Image(
                         painterResource(animal.image),
                         contentDescription = animal.name,
                         modifier = Modifier.size(150.dp)
+                            .clickable {
+                                prompt = "請畫出 ${animal.name} (${animal.answer})"
+                                message = hint
+                            }
                     )
                 }
             }
